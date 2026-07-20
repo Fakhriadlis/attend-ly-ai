@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Fakhri Adli (HRD)",
+    "email": "hrd.admin@attendly.com",
+    "password": "123456",
+    "role": "hrd"
+  },
+  {
+    "name": "Budi Santoso",
+    "email": "budi.karyawan@attendly.com",
+    "password": "$123456",
+    "role": "karyawan"
+  },
+  {
+    "name": "Siti Aminah",
+    "email": "siti.karyawan@attendly.com",
+    "password": "123456",
+    "role": "karyawan"
+  }
+]
