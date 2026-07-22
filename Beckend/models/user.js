@@ -14,9 +14,9 @@ module.exports = (sequelize, DataTypes) => {
       // define association here
       User.hasMany(models.Attendance, { foreignKey: 'userId', as: 'attendances' });
       User.hasMany(models.Permit, { foreignKey: 'userId', as: 'permits' });
-      User.hasMany(models.Todolist, { foreignKey: 'userId', as: 'todolists' });
+      User.hasMany(models.TodoList, { foreignKey: 'userId', as: 'todolists' });
       User.hasMany(models.MonthlyAiAnalytic, { foreignKey: 'userId', as: 'AiAnalytics' });
-      User.hasMany(models.permit, { foreignkey: "reviewerId", as: "reviewedPermits" });
+      User.hasMany(models.Permit, { foreignkey: "reviewerBy", as: "reviewedPermits" });
     }
   }
   User.init({
