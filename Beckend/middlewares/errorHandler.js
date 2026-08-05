@@ -7,10 +7,12 @@ function errorHandler(err, req, res, next) {
   console.log("=== ERROR LOG ===");
   console.log(err); 
 
- 
-  if (err.name === "BadRequest") {
-    status = 400;
-    message = err.message;
+  if (err.name === "InvalidUser") {
+    status = 401; // Unauthorized
+    message = err.message || "Email atau password salah.";
+  } else if (err.name === "InvalidInput" || err.name === "BadRequest") {
+    status = 400; // Bad Request
+    message = err.message || "Input tidak valid.";
   } else if (err.name === "Unauthorized") {
     status = 401;
     message = err.message || "Akses tidak diizinkan.";
@@ -20,23 +22,16 @@ function errorHandler(err, req, res, next) {
   } else if (err.name === "NotFound") {
     status = 404;
     message = err.message || "Data tidak ditemukan.";
-  }
-
-
-  else if (err.name === "JsonWebTokenError") {
+  } else if (err.name === "JsonWebTokenError") {
     status = 401;
     message = "Token tidak valid.";
   } else if (err.name === "TokenExpiredError") {
     status = 401;
     message = "Token sudah kedaluwarsa, silakan login kembali.";
-  }
-
-
-  else if (err.name === "SequelizeValidationError" || err.name === "SequelizeUniqueConstraintError") {
+  } else if (err.name === "SequelizeValidationError" || err.name === "SequelizeUniqueConstraintError") {
     status = 400;
     message = err.errors[0].message;
   }
-
 
   res.status(status).json({
     message: message

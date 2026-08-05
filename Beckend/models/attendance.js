@@ -60,6 +60,14 @@ module.exports = (sequelize, DataTypes) => {
     dailyFeedback: {
       type: DataTypes.TEXT,
       allowNull: true 
+    },
+    aiSentiment: {
+      type: DataTypes.STRING,
+      allowNull: true
+    },
+    aiSummary: {
+      type: DataTypes.TEXT,
+      allowNull: true
     }
   }, {
     sequelize,

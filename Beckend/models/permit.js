@@ -17,11 +17,11 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false
     },
     permitType: {
-      type: DataTypes.ENUM('sakit', 'izin'),
+      type: DataTypes.ENUM('sakit', 'izin', 'cuti'),
       allowNull: false,
       validate: {
         isIn: {
-          args: [['sakit', 'izin']],
+          args: [['sakit', 'izin', 'cuti']],
           msg: 'Tipe izin harus berupa sakit atau izin.'
         }
       }

@@ -25,8 +25,8 @@ const authentication = async (req, res, next) => {
             throw { name: "Unauthorized" }
         }
 
-        req.loginInfo = {
-            userId: user.id,
+        req.user = {
+            id: user.id,
             email: user.email,
             role: user.role
         }

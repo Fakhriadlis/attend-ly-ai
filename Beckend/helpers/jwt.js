@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken')
-const secretKey = 'test'
+const secretKey = process.env.JWT_SECRET || 'default_secret';
 
 const signToken = (payload) => {
     return jwt.sign(payload, secretKey)

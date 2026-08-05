@@ -16,7 +16,7 @@ async function analyzeDailyFeedback(feedbackText){
 
       Berikan respons dalam format JSON dengan struktur persis seperti ini:
       {
-        "sentiment": "Positif / Netral / Stres / Butuh Bantuan",
+        "sentiment": "POSITIVE / NEGATIVE / NEUTRAL",
         "summary": "Ringkasan 1-2 kalimat tentang apa yang dikerjakan hari ini",
         "keyHighlight": "Poin utama atau kendala yang perlu diperhatikan oleh HRD"
       }

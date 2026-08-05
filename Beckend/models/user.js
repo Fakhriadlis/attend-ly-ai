@@ -16,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
       User.hasMany(models.Permit, { foreignKey: 'userId', as: 'permits' });
       User.hasMany(models.TodoList, { foreignKey: 'userId', as: 'todolists' });
       User.hasMany(models.MonthlyAiAnalytic, { foreignKey: 'userId', as: 'AiAnalytics' });
-      User.hasMany(models.Permit, { foreignkey: "reviewerBy", as: "reviewedPermits" });
+      User.hasMany(models.Permit, { foreignKey: "reviewedBy", as: "reviewedPermits" });
     }
   }
   User.init({
@@ -54,7 +54,21 @@ module.exports = (sequelize, DataTypes) => {
         },
       }
     
-},}, {
+    },
+    leaveQuota: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        defaultValue: 12,
+        validate: {
+          min: {
+            args: [0],
+            msg: 'Kuota cuti tidak boleh kurang dari 0.',
+          },
+        },
+      },
+    
+
+}, {
     sequelize,
     modelName: 'User',
   });

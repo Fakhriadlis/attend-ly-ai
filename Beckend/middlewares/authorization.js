@@ -1,25 +1,30 @@
-'use strict';
-const { verifyToken } = require('../helpers/jwt');
-const { User } = require('../models');
 
 
-const authorization = (...allowedRoles) => {
-    return (req, res, next) => {
-        try {
+const Authorization = (roles = []) => {
+  
+  const allowedRoles = Array.isArray(roles) ? roles : [roles];
 
-            if (!req.loginInfo) {
-                throw { name: "Unauthorized" };
-            }
 
-            if (!allowedRoles.includes(req.loginInfo.role)) {
-                throw { name: "Forbidden" };
-            }
+  return (req, res, next) => {
+    try {
+   
+      if (!req.user) {
+        throw { name: 'Unauthenticated', message: 'Silakan login terlebih dahulu.' };
+      }
 
-            next(); 
-        } catch (error) {
-            next(error); 
-        }
-    };
+
+      const userRole = req.user.role ? req.user.role.toLowerCase() : '';
+      const isAllowed = allowedRoles.some(r => r.toLowerCase() === userRole);
+
+      if (!isAllowed) {
+        throw { name: 'Forbidden', message: 'Anda tidak memiliki akses ke fitur ini.' };
+      }
+
+      next(); 
+    } catch (error) {
+      next(error);
+    }
+  };
 };
 
-module.exports = authorization;
+module.exports = Authorization;
