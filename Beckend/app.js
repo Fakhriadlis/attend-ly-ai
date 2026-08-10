@@ -13,7 +13,7 @@ const io = new Server(server, {
     methods: ['GET', 'POST', 'PATCH', 'DELETE']
   }
 });
-const port = 3000
+const port = process.env.PORT || 3000
 app.use((req, res, next) => {
   req.io = io;
   next();
