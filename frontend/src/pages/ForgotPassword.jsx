@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { toast } from 'sonner';
+import { ArrowLeft, ArrowRight, KeyRound, Lock, Mail } from 'lucide-react';
 import api from '../api/axios';
+import BrandLogo from '../components/BrandLogo';
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
@@ -11,11 +13,6 @@ const ForgotPassword = () => {
     confirmPassword: '',
   });
   const [loading, setLoading] = useState(false);
-
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-  const [inputHover, setInputHover] = useState({});
-  const [inputMousePos, setInputMousePos] = useState({});
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -52,144 +49,100 @@ const ForgotPassword = () => {
     }
   };
 
-  const handlePageMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
-
-  const handleInputMouseMove = (id, e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setInputMousePos((prev) => ({
-      ...prev,
-      [id]: { x: e.clientX - rect.left, y: e.clientY - rect.top },
-    }));
-  };
-
   return (
-    <div className="min-h-screen w-full bg-[#101214] text-[#C7D1DB] flex items-center justify-center p-4 font-sans">
-      <div className="w-full max-w-md border border-[#2C333A] rounded-2xl overflow-hidden bg-[#161A1D] shadow-2xl p-6 sm:p-8 relative">
+    <div className="min-h-screen w-full bg-[#080B12] text-slate-100 flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-72 bg-blue-600/15 blur-[130px] rounded-full pointer-events-none" />
 
-        <div
-          className={`absolute pointer-events-none w-[300px] h-[300px] bg-gradient-to-r from-blue-500/20 via-indigo-500/20 to-purple-500/20 rounded-full blur-3xl transition-opacity duration-200 ${
-            isHovering ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{
-            transform: `translate(${mousePosition.x - 150}px, ${mousePosition.y - 150}px)`,
-            transition: 'transform 0.08s ease-out',
-          }}
-        />
+      <div className="w-full max-w-md border border-slate-800/90 rounded-3xl bg-[#0F1420] shadow-2xl shadow-black/70 p-6 sm:p-8 relative z-10 animate-fade-up">
+        <div className="flex items-center justify-between mb-6">
+          <BrandLogo size="sm" showBadge={false} />
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Login
+          </Link>
+        </div>
 
-        <div
-          className="relative z-10 w-full"
-          onMouseMove={handlePageMouseMove}
-          onMouseEnter={() => setIsHovering(true)}
-          onMouseLeave={() => setIsHovering(false)}
-        >
-
-          <div className="text-center mb-6">
-            <h1 className="text-2xl font-extrabold text-[#DEE4EA] tracking-tight mb-2">
-              Reset Password
-            </h1>
-            <p className="text-xs text-[#596773]">
-              Masukkan email terdaftar dan buat password baru kamu.
-            </p>
+        <div className="mb-6 space-y-2">
+          <div className="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400">
+            <KeyRound className="w-5 h-5" />
           </div>
+          <h1 className="text-2xl font-extrabold text-white tracking-tight pt-1">
+            Reset Password
+          </h1>
+          <p className="text-xs text-slate-400 leading-relaxed">
+            Masukkan email akun Anda yang terdaftar dan tetapkan password baru.
+          </p>
+        </div>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-
-            <div className="relative w-full">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              Alamat Email
+            </label>
+            <div className="relative">
+              <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="Email Address"
+                placeholder="nama@perusahaan.com"
                 required
-                className="peer relative z-10 border-2 border-[#2C333A] h-12 w-full rounded-lg bg-[#161A1D] px-4 text-sm text-[#C7D1DB] outline-none transition-all duration-200 focus:bg-[#101214] focus:border-blue-500 placeholder:text-[#596773]"
-                onMouseMove={(e) => handleInputMouseMove('email', e)}
-                onMouseEnter={() => setInputHover((prev) => ({ ...prev, email: true }))}
-                onMouseLeave={() => setInputHover((prev) => ({ ...prev, email: false }))}
+                className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#0B0F19] border border-slate-800 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
               />
-              {inputHover.email && (
-                <div
-                  className="absolute pointer-events-none top-0 left-0 right-0 h-[2px] z-20 overflow-hidden"
-                  style={{
-                    background: `radial-gradient(30px circle at ${inputMousePos.email?.x || 0}px 0px, #C7D1DB 0%, transparent 70%)`,
-                  }}
-                />
-              )}
             </div>
+          </div>
 
-   
-            <div className="relative w-full">
+          <div>
+            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              Password Baru
+            </label>
+            <div className="relative">
+              <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="password"
                 name="newPassword"
                 value={formData.newPassword}
                 onChange={handleChange}
-                placeholder="Password Baru"
+                placeholder="Minimal 6 karakter"
                 required
-                className="peer relative z-10 border-2 border-[#2C333A] h-12 w-full rounded-lg bg-[#161A1D] px-4 text-sm text-[#C7D1DB] outline-none transition-all duration-200 focus:bg-[#101214] focus:border-blue-500 placeholder:text-[#596773]"
-                onMouseMove={(e) => handleInputMouseMove('newPassword', e)}
-                onMouseEnter={() => setInputHover((prev) => ({ ...prev, newPassword: true }))}
-                onMouseLeave={() => setInputHover((prev) => ({ ...prev, newPassword: false }))}
+                className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#0B0F19] border border-slate-800 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
               />
-              {inputHover.newPassword && (
-                <div
-                  className="absolute pointer-events-none top-0 left-0 right-0 h-[2px] z-20 overflow-hidden"
-                  style={{
-                    background: `radial-gradient(30px circle at ${inputMousePos.newPassword?.x || 0}px 0px, #C7D1DB 0%, transparent 70%)`,
-                  }}
-                />
-              )}
             </div>
+          </div>
 
-         
-            <div className="relative w-full">
+          <div>
+            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              Konfirmasi Password Baru
+            </label>
+            <div className="relative">
+              <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="password"
                 name="confirmPassword"
                 value={formData.confirmPassword}
                 onChange={handleChange}
-                placeholder="Konfirmasi Password Baru"
+                placeholder="Ulangi password baru"
                 required
-                className="peer relative z-10 border-2 border-[#2C333A] h-12 w-full rounded-lg bg-[#161A1D] px-4 text-sm text-[#C7D1DB] outline-none transition-all duration-200 focus:bg-[#101214] focus:border-blue-500 placeholder:text-[#596773]"
-                onMouseMove={(e) => handleInputMouseMove('confirmPassword', e)}
-                onMouseEnter={() => setInputHover((prev) => ({ ...prev, confirmPassword: true }))}
-                onMouseLeave={() => setInputHover((prev) => ({ ...prev, confirmPassword: false }))}
+                className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#0B0F19] border border-slate-800 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
               />
-              {inputHover.confirmPassword && (
-                <div
-                  className="absolute pointer-events-none top-0 left-0 right-0 h-[2px] z-20 overflow-hidden"
-                  style={{
-                    background: `radial-gradient(30px circle at ${inputMousePos.confirmPassword?.x || 0}px 0px, #C7D1DB 0%, transparent 70%)`,
-                  }}
-                />
-              )}
             </div>
+          </div>
 
-    
-            <button
-              type="submit"
-              disabled={loading}
-              className="group/button relative inline-flex justify-center items-center overflow-hidden rounded-lg bg-blue-600 hover:bg-blue-700 py-3 text-sm font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-blue-600/30 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer mt-2"
-            >
-              <span>{loading ? 'Memproses...' : 'Ubah Password'}</span>
-              <div className="absolute inset-0 flex h-full w-full justify-center [transform:skew(-13deg)_translateX(-100%)] group-hover/button:duration-1000 group-hover/button:[transform:skew(-13deg)_translateX(100%)]">
-                <div className="relative h-full w-8 bg-white/20" />
-              </div>
-            </button>
-
-            <div className="mt-4 text-center">
-              <Link
-                to="/login"
-                className="text-xs text-[#596773] hover:text-[#C7D1DB] hover:underline transition-colors"
-              >
-                ← Kembali ke Halaman Login
-              </Link>
-            </div>
-          </form>
-        </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="group w-full h-11 mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white transition-all shadow-lg shadow-blue-600/25 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          >
+            <span>{loading ? 'Memproses...' : 'Perbarui Password'}</span>
+            {!loading && (
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            )}
+          </button>
+        </form>
       </div>
     </div>
   );

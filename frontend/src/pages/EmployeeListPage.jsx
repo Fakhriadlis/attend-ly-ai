@@ -1,9 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { toast } from 'sonner'; 
+import { toast } from 'sonner';
+import { AlertCircle, ArrowLeft, Users } from 'lucide-react';
 import api from '../api/axios';
-
-
 import HrdHeader from '../components/Header';
 import HrdSearchBar from '../components/HrdSearchBar';
 import EmployeeTable from '../components/EmployeeTable';
@@ -19,7 +18,6 @@ const EmployeeListPage = () => {
   const [loading, setLoading] = useState(true);
   const [deleteLoadingId, setDeleteLoadingId] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
-
 
   const [selectedEmployee, setSelectedEmployee] = useState(null);
   const [employeeToDelete, setEmployeeToDelete] = useState(null);
@@ -71,7 +69,7 @@ const EmployeeListPage = () => {
       if (!config) return;
 
       const response = await api.delete(`/hrd/employees/${employeeToDelete.id}`, config);
-      
+
       const msg = response.data?.message || `Karyawan ${employeeToDelete.name} berhasil dihapus.`;
       toast.success(msg);
 
@@ -97,51 +95,57 @@ const EmployeeListPage = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#101214] text-[#C7D1DB] p-4 md:p-8 font-sans">
-      <div className="max-w-6xl mx-auto space-y-6">
-      
+    <div className="min-h-screen bg-[#080B12] text-slate-100 p-4 sm:p-6 md:p-8 relative overflow-hidden">
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-72 bg-blue-600/10 blur-[150px] rounded-full pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto space-y-6 relative z-10">
         <HrdHeader userName={userName} onLogout={handleLogout} />
 
-   
-        <div className="flex items-center justify-between bg-[#161A1D] p-4 rounded-xl border border-[#2C333A]">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0F1420] p-4 rounded-2xl border border-slate-800/90 shadow-lg shadow-black/25">
           <button
+            type="button"
             onClick={() => navigate('/hrd/dashboard')}
-            className="px-4 py-2 bg-[#2C333A] hover:bg-[#3A434C] text-[#DEE4EA] text-xs font-semibold rounded-lg transition-all cursor-pointer flex items-center gap-2"
+            className="px-4 py-2 bg-[#0B0F19] hover:bg-[#151C2C] border border-slate-800 text-slate-200 text-xs font-semibold rounded-xl transition-all cursor-pointer inline-flex items-center gap-2"
           >
-            ← Kembali ke Dashboard
+            <ArrowLeft className="w-3.5 h-3.5 text-blue-400" />
+            <span>Kembali ke Dashboard</span>
           </button>
-          <h2 className="text-sm font-bold text-[#DEE4EA]">Manajemen Data Karyawan</h2>
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <Users className="w-4 h-4 text-blue-400" />
+            <span>Manajemen Data Karyawan</span>
+          </div>
         </div>
 
         {errorMsg && (
-          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm text-center font-medium">
-            ⚠️ {errorMsg}
+          <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm font-medium flex items-center gap-2.5">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{errorMsg}</span>
           </div>
         )}
 
         {loading ? (
-          <div className="flex justify-center items-center h-64 bg-[#161A1D] border border-[#2C333A] rounded-2xl">
-            <p className="text-sm text-[#596773] animate-pulse">Memuat data karyawan...</p>
+          <div className="flex flex-col justify-center items-center h-64 bg-[#0F1420] border border-slate-800/90 rounded-2xl space-y-3">
+            <div className="w-8 h-8 rounded-full border-2 border-blue-500 border-t-transparent animate-spin" />
+            <p className="text-sm text-slate-400">Memuat data karyawan...</p>
           </div>
         ) : (
-          <>
+          <div className="space-y-5 animate-fade-up">
             <HrdSearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
-            
+
             <EmployeeTable
               employees={filteredEmployeeList}
               searchTerm={searchTerm}
               onSelectEmployee={setSelectedEmployee}
               onDeleteEmployee={setEmployeeToDelete}
             />
-          </>
+          </div>
         )}
-
 
         <EmployeeDetailModal
           employee={selectedEmployee}
           onClose={() => setSelectedEmployee(null)}
         />
-        
+
         <DeleteConfirmModal
           employee={employeeToDelete}
           onDelete={handleDeleteEmployee}

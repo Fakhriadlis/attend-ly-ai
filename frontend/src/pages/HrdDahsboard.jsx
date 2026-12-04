@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { AlertCircle, Inbox, LayoutDashboard, Users } from 'lucide-react';
 import api from '../api/axios';
 import HrdHeader from '../components/Header';
 import HrdStatsCards from '../components/HrdStatsCards';
@@ -74,38 +75,48 @@ const HrdDashboard = () => {
   }).length;
 
   return (
-    <div className="min-h-screen bg-[#101214] text-[#C7D1DB] p-4 md:p-8 font-sans">
-      <div className="max-w-6xl mx-auto space-y-6">
-        
-   
-        <HrdHeader 
-        userName={userName} 
-        onNavigateProfile={() => navigate('/profile')}
-        onLogout={handleLogout} />
+    <div className="min-h-screen bg-[#080B12] text-slate-100 p-4 sm:p-6 md:p-8 relative overflow-hidden">
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-72 bg-blue-600/10 blur-[150px] rounded-full pointer-events-none" />
 
-        
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#161A1D] border border-[#2C333A] p-4 rounded-2xl">
-          <div>
-            <h2 className="text-base font-bold text-[#DEE4EA]">Dashboard Overview</h2>
-            
+      <div className="max-w-6xl mx-auto space-y-6 relative z-10">
+        <HrdHeader
+          userName={userName}
+          onNavigateProfile={() => navigate('/profile')}
+          onLogout={handleLogout}
+        />
+
+        {/* HRD Command Navigation Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#0F1420] border border-slate-800/90 p-5 rounded-2xl shadow-lg shadow-black/25">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400">
+              <LayoutDashboard className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-base font-bold text-white">Dashboard Overview</h2>
+              <p className="text-xs text-slate-400">
+                Pusat kendali kehadiran, sentimen AI, dan persetujuan HRD
+              </p>
+            </div>
           </div>
-          
+
           <div className="flex flex-wrap items-center gap-3">
             <button
+              type="button"
               onClick={() => navigate('/hrd/employees')}
-              className="px-4 py-2.5 bg-[#2C333A] hover:bg-[#3A434C] text-[#DEE4EA] text-xs font-semibold rounded-xl transition-all cursor-pointer border border-[#3A434C]"
+              className="px-4 py-2.5 bg-[#0B0F19] hover:bg-[#151C2C] text-slate-200 text-xs font-semibold rounded-xl transition-all cursor-pointer border border-slate-800 hover:border-slate-700 inline-flex items-center gap-2"
             >
-              👥 Kelola Karyawan
+              <Users className="w-4 h-4 text-blue-400" />
+              <span>Kelola Karyawan</span>
             </button>
 
-         
             <button
+              type="button"
               onClick={() => navigate('/hrd/permits')}
-              className="relative px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl transition-all cursor-pointer shadow-lg shadow-indigo-600/20 flex items-center gap-2"
+              className="relative px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl transition-all cursor-pointer shadow-lg shadow-blue-600/25 inline-flex items-center gap-2"
             >
-              <span>📥 Persetujuan Cuti / Izin</span>
-              
-           
+              <Inbox className="w-4 h-4" />
+              <span>Persetujuan Cuti / Izin</span>
+
               {pendingPermitsCount > 0 && (
                 <span className="flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-extrabold text-white bg-rose-500 rounded-full animate-pulse border border-rose-400">
                   {pendingPermitsCount}
@@ -115,33 +126,30 @@ const HrdDashboard = () => {
           </div>
         </div>
 
-
         {errorMsg && (
-          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm text-center font-medium">
-            ⚠️ {errorMsg}
+          <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm font-medium flex items-center gap-2.5">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{errorMsg}</span>
           </div>
         )}
 
- 
         {loading ? (
-          <div className="flex justify-center items-center h-64 bg-[#161A1D] border border-[#2C333A] rounded-2xl">
-            <p className="text-sm text-[#596773] animate-pulse">Memuat data dashboard HRD...</p>
+          <div className="flex flex-col justify-center items-center h-64 bg-[#0F1420] border border-slate-800/90 rounded-2xl space-y-3">
+            <div className="w-8 h-8 rounded-full border-2 border-blue-500 border-t-transparent animate-spin" />
+            <p className="text-sm text-slate-400">Memuat data dashboard HRD...</p>
           </div>
         ) : (
-          <>
+          <div className="space-y-6 animate-fade-up">
             <HrdStatsCards stats={stats} />
-          
+
             <HistoryTableCard
               employeesMonitoring={employeesMonitoring}
               permits={permits}
             />
 
-            <AttendanceTable
-              employeesMonitoring={employeesMonitoring}
-            />
-          </>
+            <AttendanceTable employeesMonitoring={employeesMonitoring} />
+          </div>
         )}
-
       </div>
     </div>
   );

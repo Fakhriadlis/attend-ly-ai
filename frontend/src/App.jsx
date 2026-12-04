@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import ProtectedRoute from './components/ProtectedRoute';
+import LandingPage from './pages/LandingPage';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import KaryawanDashboard from './pages/KaryawanDashboard';
@@ -13,20 +14,18 @@ import ForgotPassword from './pages/ForgotPassword';
 function App() {
   return (
     <Router>
-  
-      <Toaster 
-        theme="dark" 
-        position="top-right" 
-        richColors 
-        closeButton 
+      <Toaster
+        theme="dark"
+        position="top-right"
+        richColors
+        closeButton
       />
 
       <Routes>
-
+        <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/register" element={<Register />} />
-
 
         <Route element={<ProtectedRoute allowedRole="karyawan" />}>
           <Route path="/dashboard" element={<KaryawanDashboard />} />
@@ -40,8 +39,7 @@ function App() {
           <Route path="/hrd/permits" element={<PermitListPage />} />
         </Route>
 
-   
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
   );

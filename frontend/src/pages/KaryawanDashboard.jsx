@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
-import { toast } from 'sonner'; 
+import { toast } from 'sonner';
+import { AlertCircle, Clock, ShieldCheck } from 'lucide-react';
 import api from '../api/axios';
 import Header from '../components/Header';
 import QuickActions from '../components/QuickActions';
@@ -10,9 +11,8 @@ import PermitModal from '../components/PermitModal';
 import LeaveModal from '../components/LeaveModal';
 import HistoryModal from '../components/HistoryModal';
 
-
 const socket = io('http://localhost:3000', {
-  autoConnect: false
+  autoConnect: false,
 });
 
 const KaryawanDashboard = () => {
@@ -33,41 +33,44 @@ const KaryawanDashboard = () => {
     startDate: '',
     endDate: '',
     reason: '',
-    attachmentUrl: ''
+    attachmentUrl: '',
   });
 
   const [leaveData, setLeaveData] = useState({
     startDate: '',
     endDate: '',
-    reason: ''
+    reason: '',
   });
-
 
   const [activeTab, setActiveTab] = useState('attendance');
   const [historyList, setHistoryList] = useState([]);
   const [permitList, setPermitList] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
 
-
   const formatDate = (dateStr) => {
     if (!dateStr || dateStr === '-') return '-';
     try {
       return typeof dateStr === 'string' && dateStr.includes('T') ? dateStr.split('T')[0] : dateStr;
-    } catch { return dateStr; }
+    } catch {
+      return dateStr;
+    }
   };
 
   const handleDatePickerClick = (e) => {
     if (e.target.showPicker) {
-      try { e.target.showPicker(); } catch (err) { console.warn(err); }
+      try {
+        e.target.showPicker();
+      } catch (err) {
+        console.warn(err);
+      }
     }
   };
-
 
   const fetchUserProfile = useCallback(async () => {
     try {
       const res = await api.get('/my-profile');
       if (res.data?.data?.leaveQuota !== undefined) setLeaveQuota(res.data.data.leaveQuota);
-    } catch (err) {
+    } catch {
       console.log('Gagal memuat profil user');
     }
   }, []);
@@ -79,10 +82,16 @@ const KaryawanDashboard = () => {
       setStatus(response.data.status);
       setAttendance(response.data.data);
     } catch (err) {
+      if (err.response?.status === 401 || err.response?.status === 403) {
+        localStorage.clear();
+        toast.error('Sesi berakhir, silakan login kembali.');
+        navigate('/login');
+        return;
+      }
       setErrorMsg(err.response?.data?.message || 'Gagal mengambil data absensi.');
       setStatus('NOT_CHECKED_IN');
     }
-  }, []);
+  }, [navigate]);
 
   const fetchAttendanceHistory = async () => {
     setLoadingHistory(true);
@@ -101,7 +110,7 @@ const KaryawanDashboard = () => {
     setLoadingHistory(true);
     try {
       const res = await api.get(`/attendance/my-permits?_t=${Date.now()}`);
-      const rawData = Array.isArray(res.data) ? res.data : (res.data?.data || []);
+      const rawData = Array.isArray(res.data) ? res.data : res.data?.data || [];
       setPermitList(rawData);
     } catch (err) {
       console.error('Gagal mengambil status pengajuan:', err);
@@ -115,15 +124,12 @@ const KaryawanDashboard = () => {
     fetchUserProfile();
   }, [fetchTodayAttendance, fetchUserProfile]);
 
-
   useEffect(() => {
     if (userId) {
       socket.connect();
       socket.emit('join_room', userId);
 
-
       socket.on('permit_status_updated', (data) => {
-   
         toast.info('Notifikasi Realtime', {
           description: data.message,
           duration: 5000,
@@ -156,15 +162,19 @@ const KaryawanDashboard = () => {
           let formattedAddress = `Lat: ${latitude.toFixed(6)}, Long: ${longitude.toFixed(6)}`;
 
           try {
-            const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+            const geoRes = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`
+            );
             if (geoRes.ok) {
               const geoData = await geoRes.json();
               if (geoData.display_name) formattedAddress = geoData.display_name;
             }
-          } catch (e) { console.warn('Fallback koordinat.'); }
+          } catch {
+            console.warn('Fallback koordinat.');
+          }
 
           await api.post('/attendance/clock-in', { latitude, longitude, formattedAddress });
-          
+
           toast.success('Berhasil Clock-In hari ini!');
           await fetchTodayAttendance();
         } catch (err) {
@@ -220,12 +230,18 @@ const KaryawanDashboard = () => {
         startDate: permitData.startDate,
         endDate: permitData.endDate,
         reason: permitData.reason,
-        attachmentUrl: permitData.attachmentUrl || null
+        attachmentUrl: permitData.attachmentUrl || null,
       });
-      
+
       toast.success(`Pengajuan ${permitData.permitType.toUpperCase()} berhasil dikirim!`);
       setIsPermitModalOpen(false);
-      setPermitData({ permitType: 'sakit', startDate: '', endDate: '', reason: '', attachmentUrl: '' });
+      setPermitData({
+        permitType: 'sakit',
+        startDate: '',
+        endDate: '',
+        reason: '',
+        attachmentUrl: '',
+      });
       await fetchTodayAttendance();
       await fetchMyPermits();
     } catch (err) {
@@ -254,9 +270,9 @@ const KaryawanDashboard = () => {
         permitType: 'cuti',
         startDate: leaveData.startDate,
         endDate: leaveData.endDate,
-        reason: leaveData.reason
+        reason: leaveData.reason,
       });
-      
+
       toast.success('Pengajuan CUTI berhasil dikirim!');
       setIsLeaveModalOpen(false);
       setLeaveData({ startDate: '', endDate: '', reason: '' });
@@ -276,9 +292,18 @@ const KaryawanDashboard = () => {
     navigate('/login');
   };
 
+  const todayFormatted = new Date().toLocaleDateString('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+
   return (
-    <div className="min-h-screen bg-[#101214] text-[#C7D1DB] p-4 md:p-8 font-sans">
-      <div className="max-w-xl mx-auto space-y-6">
+    <div className="min-h-screen bg-[#080B12] text-slate-100 p-4 sm:p-6 md:p-8 relative overflow-hidden">
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[640px] h-72 bg-blue-600/10 blur-[140px] rounded-full pointer-events-none" />
+
+      <div className="max-w-3xl mx-auto space-y-6 relative z-10">
         <Header
           userName={userName}
           leaveQuota={leaveQuota}
@@ -286,6 +311,17 @@ const KaryawanDashboard = () => {
           onLogout={handleLogout}
         />
 
+        {/* Employee Self-Service Context Bar */}
+        <div className="bg-[#0F1420] border border-slate-800/90 px-5 py-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs text-slate-300">
+            <Clock className="w-4 h-4 text-blue-400" />
+            <span className="font-medium">{todayFormatted}</span>
+          </div>
+          <div className="flex items-center gap-2 text-[11px] text-slate-400">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Employee Self-Service (ESS) Portal</span>
+          </div>
+        </div>
 
         <QuickActions
           onOpenPermit={() => setIsPermitModalOpen(true)}
@@ -297,10 +333,10 @@ const KaryawanDashboard = () => {
           }}
         />
 
-
         {errorMsg && (
-          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs text-center font-medium">
-            {errorMsg}
+          <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-medium flex items-center gap-2.5">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{errorMsg}</span>
           </div>
         )}
 
@@ -327,7 +363,6 @@ const KaryawanDashboard = () => {
         />
       )}
 
-
       {isLeaveModalOpen && (
         <LeaveModal
           isOpen={isLeaveModalOpen}
@@ -340,7 +375,6 @@ const KaryawanDashboard = () => {
           handleDatePickerClick={handleDatePickerClick}
         />
       )}
-
 
       {isHistoryModalOpen && (
         <HistoryModal
