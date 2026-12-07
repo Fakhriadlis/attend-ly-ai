@@ -300,10 +300,8 @@ const KaryawanDashboard = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#080B12] text-slate-100 p-4 sm:p-6 md:p-8 relative overflow-hidden">
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[640px] h-72 bg-blue-600/10 blur-[140px] rounded-full pointer-events-none" />
-
-      <div className="max-w-3xl mx-auto space-y-6 relative z-10">
+    <div className="min-h-screen bg-[#F4F4F1] text-[#0A0A0A] p-4 sm:p-6 md:p-8 bg-hris-grid">
+      <div className="max-w-4xl mx-auto space-y-5">
         <Header
           userName={userName}
           leaveQuota={leaveQuota}
@@ -312,13 +310,13 @@ const KaryawanDashboard = () => {
         />
 
         {/* Employee Self-Service Context Bar */}
-        <div className="bg-[#0F1420] border border-slate-800/90 px-5 py-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs text-slate-300">
-            <Clock className="w-4 h-4 text-blue-400" />
-            <span className="font-medium">{todayFormatted}</span>
+        <div className="bg-white border border-[#DCDCD6] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs font-mono text-[#0A0A0A]">
+            <Clock className="w-3.5 h-3.5 text-[#0A0A0A]" />
+            <span className="font-medium uppercase tracking-[0.04em]">{todayFormatted}</span>
           </div>
-          <div className="flex items-center gap-2 text-[11px] text-slate-400">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.06em] text-[#52524E]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#0A0A0A]" />
             <span>Employee Self-Service (ESS) Portal</span>
           </div>
         </div>
@@ -334,7 +332,7 @@ const KaryawanDashboard = () => {
         />
 
         {errorMsg && (
-          <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-medium flex items-center gap-2.5">
+          <div className="p-4 bg-rose-50 border border-rose-600 text-rose-800 text-xs font-mono flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>

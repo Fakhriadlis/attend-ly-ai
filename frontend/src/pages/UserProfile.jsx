@@ -41,83 +41,83 @@ const UserProfile = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#080B12] text-slate-100 flex items-center justify-center">
-        <div className="flex items-center space-x-3">
-          <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          <span className="text-sm font-medium text-slate-300">Memuat profil akun...</span>
+      <div className="min-h-screen bg-[#F4F4F1] text-[#0A0A0A] flex items-center justify-center">
+        <div className="flex items-center space-x-3 border border-[#0A0A0A] bg-white px-5 py-3">
+          <div className="w-4 h-4 border-2 border-[#0A0A0A] border-t-transparent rounded-full animate-spin" />
+          <span className="text-xs font-mono uppercase tracking-[0.06em] text-[#0A0A0A]">
+            Memuat profil akun...
+          </span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#080B12] text-slate-100 p-4 sm:p-8 relative overflow-hidden">
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-72 bg-blue-600/10 blur-[140px] rounded-full pointer-events-none" />
-
-      <div className="max-w-2xl mx-auto space-y-6 relative z-10 animate-fade-up">
-        <div className="flex items-center justify-between bg-[#0F1420] border border-slate-800/90 px-5 py-3.5 rounded-2xl">
+    <div className="min-h-screen bg-[#F4F4F1] text-[#0A0A0A] p-4 sm:p-8 bg-hris-grid">
+      <div className="max-w-2xl mx-auto space-y-6 animate-fade-up">
+        <div className="flex items-center justify-between bg-white border border-[#0A0A0A] px-5 py-3.5">
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="text-xs font-semibold text-slate-300 hover:text-white transition-colors inline-flex items-center gap-2 cursor-pointer"
+            className="text-xs font-mono uppercase tracking-[0.06em] text-[#52524E] hover:text-[#0A0A0A] transition-colors inline-flex items-center gap-2 cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4 text-blue-400" />
+            <ArrowLeft className="w-4 h-4 text-[#0A0A0A]" />
             <span>Kembali</span>
           </button>
           <BrandLogo size="sm" />
         </div>
 
         {errorMsg && (
-          <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-medium flex items-center gap-2.5">
+          <div className="p-4 bg-rose-50 border border-rose-600 text-rose-800 text-xs font-mono flex items-center gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {profile && (
-          <div className="bg-[#0F1420] border border-slate-800/90 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/50 space-y-7">
-            <div className="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-slate-800">
-              <div className="w-20 h-20 bg-gradient-to-br from-blue-600/25 to-cyan-500/20 border-2 border-blue-500/40 rounded-2xl flex items-center justify-center text-3xl font-extrabold text-blue-300 font-display">
+          <div className="bg-white border border-[#0A0A0A] p-6 sm:p-8 space-y-7">
+            <div className="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-[#DCDCD6]">
+              <div className="w-20 h-20 bg-[#0A0A0A] text-[#F4F4F1] flex items-center justify-center text-3xl font-extrabold font-display">
                 {profile.name ? profile.name.charAt(0).toUpperCase() : 'U'}
               </div>
               <div className="text-center sm:text-left space-y-1.5">
-                <h2 className="text-2xl font-extrabold text-white tracking-tight">
+                <h2 className="text-2xl font-extrabold text-[#0A0A0A] tracking-tight">
                   {profile.name}
                 </h2>
-                <p className="text-xs text-slate-400 inline-flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-slate-500" />
+                <p className="text-xs font-mono text-[#52524E] inline-flex items-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5 text-[#787872]" />
                   {profile.email}
                 </p>
                 <div className="pt-1">
                   <span
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-[0.08em] border ${
                       profile.role === 'hrd'
-                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
-                        : 'bg-blue-500/10 border-blue-500/30 text-blue-300'
+                        ? 'bg-[#0A0A0A] border-[#0A0A0A] text-[#F4F4F1]'
+                        : 'bg-[#F4F4F1] border-[#0A0A0A] text-[#0A0A0A]'
                     }`}
                   >
-                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <ShieldCheck className="w-3 h-3" />
                     {profile.role}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-[#0B0F19] border border-slate-800/90 p-4 rounded-2xl space-y-1.5">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <Hash className="w-3.5 h-3.5 text-blue-400" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#DCDCD6] border border-[#DCDCD6]">
+              <div className="bg-[#FAFAF8] p-5 space-y-1.5">
+                <p className="text-[10px] font-mono font-semibold uppercase tracking-[0.08em] text-[#787872] flex items-center gap-1.5">
+                  <Hash className="w-3.5 h-3.5 text-[#0A0A0A]" />
                   ID Pengguna
                 </p>
-                <p className="text-base font-mono font-semibold text-white">#{profile.id}</p>
+                <p className="text-lg font-mono font-bold text-[#0A0A0A]">#{profile.id}</p>
               </div>
 
-              <div className="bg-[#0B0F19] border border-slate-800/90 p-4 rounded-2xl space-y-1.5">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <CalendarDays className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="bg-[#FAFAF8] p-5 space-y-1.5">
+                <p className="text-[10px] font-mono font-semibold uppercase tracking-[0.08em] text-[#787872] flex items-center gap-1.5">
+                  <CalendarDays className="w-3.5 h-3.5 text-[#0A0A0A]" />
                   Sisa Kuota Cuti
                 </p>
-                <p className="text-base font-mono font-bold text-emerald-400">
+                <p className="text-lg font-mono font-bold text-emerald-700">
                   {profile.leaveQuota ?? 0} Hari
                 </p>
               </div>
@@ -127,7 +127,7 @@ const UserProfile = () => {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full py-3.5 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer inline-flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-white hover:bg-[#0A0A0A] border border-[#0A0A0A] text-[#0A0A0A] hover:text-[#F4F4F1] text-xs font-mono font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Logout dari Akun</span>

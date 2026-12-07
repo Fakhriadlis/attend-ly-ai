@@ -15,10 +15,18 @@ function App() {
   return (
     <Router>
       <Toaster
-        theme="dark"
+        theme="light"
         position="top-right"
-        richColors
         closeButton
+        toastOptions={{
+          style: {
+            borderRadius: '0px',
+            border: '1px solid #0A0A0A',
+            background: '#FFFFFF',
+            color: '#0A0A0A',
+            fontFamily: 'Geist, Inter, sans-serif',
+          },
+        }}
       />
 
       <Routes>

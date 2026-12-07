@@ -3,30 +3,32 @@ import BrandLogo from './BrandLogo';
 
 const Header = ({ userName, leaveQuota, onNavigateProfile, onLogout }) => {
   return (
-    <header className="bg-[#0F1420] border border-slate-800/90 px-5 py-4 rounded-2xl shadow-xl shadow-black/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <header className="bg-white border border-[#0A0A0A] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div className="flex items-center gap-4">
         <BrandLogo size="sm" showBadge={false} />
-        <div className="h-7 w-px bg-slate-800 hidden sm:block" />
+        <div className="h-7 w-px bg-[#DCDCD6] hidden sm:block" />
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-base sm:text-lg font-bold text-white tracking-tight">
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-base sm:text-lg font-bold text-[#0A0A0A] tracking-tight">
               Halo, {userName}
             </h1>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-[0.06em] bg-[#F4F4F1] text-[#0A0A0A] border border-[#0A0A0A]">
+              <span className="w-1.5 h-1.5 bg-emerald-600 animate-pulse" />
               Aktif
             </span>
           </div>
           {leaveQuota !== undefined && leaveQuota !== null ? (
-            <p className="text-xs text-slate-400 mt-0.5 flex items-center gap-1.5">
-              <CalendarDays className="w-3.5 h-3.5 text-amber-400" />
+            <p className="text-xs font-mono text-[#52524E] mt-1 flex items-center gap-1.5">
+              <CalendarDays className="w-3.5 h-3.5 text-[#0A0A0A]" />
               <span>
                 Sisa Kuota Cuti:{' '}
-                <strong className="text-amber-300 font-semibold">{leaveQuota} Hari</strong>
+                <strong className="text-[#0A0A0A] font-bold">{leaveQuota} Hari</strong>
               </span>
             </p>
           ) : (
-            <p className="text-xs text-slate-400 mt-0.5">HRIS Command Workspace</p>
+            <p className="text-[11px] font-mono uppercase tracking-[0.06em] text-[#787872] mt-0.5">
+              HRIS Command Workspace
+            </p>
           )}
         </div>
       </div>
@@ -36,9 +38,9 @@ const Header = ({ userName, leaveQuota, onNavigateProfile, onLogout }) => {
           <button
             type="button"
             onClick={onNavigateProfile}
-            className="px-3.5 py-2 bg-[#0B0F19] hover:bg-[#151C2C] text-slate-200 border border-slate-800 hover:border-slate-700 rounded-xl text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 bg-white hover:bg-[#ECECE8] text-[#0A0A0A] border border-[#DCDCD6] hover:border-[#0A0A0A] text-[11px] font-mono uppercase tracking-[0.06em] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5"
           >
-            <User className="w-3.5 h-3.5 text-blue-400" />
+            <User className="w-3.5 h-3.5 text-[#0A0A0A]" />
             <span>Profil</span>
           </button>
         )}
@@ -46,7 +48,7 @@ const Header = ({ userName, leaveQuota, onNavigateProfile, onLogout }) => {
         <button
           type="button"
           onClick={onLogout}
-          className="px-3.5 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/25 rounded-xl text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5"
+          className="px-3.5 py-2 bg-[#0A0A0A] hover:bg-[#262624] text-[#F4F4F1] border border-[#0A0A0A] text-[11px] font-mono uppercase tracking-[0.06em] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span>Logout</span>

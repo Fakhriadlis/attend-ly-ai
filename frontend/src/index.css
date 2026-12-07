@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #080B12;
-  --bg-surface: #0F1420;
-  --bg-elevated: #151C2C;
-  --bg-subtle: #0B0F19;
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.24);
-  --text-primary: #F1F5F9;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --brand-primary: #2563EB;
-  --brand-primary-hover: #3B82F6;
-  --brand-accent: #06B6D4;
-  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --bg-canvas: #f4f4f1;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ecece8;
+  --bg-subtle: #fafaf8;
+  --border-subtle: #dcdcd6;
+  --border-strong: #0a0a0a;
+  --text-primary: #0a0a0a;
+  --text-secondary: #52524e;
+  --text-muted: #787872;
+  --brand-primary: #0a0a0a;
+  --brand-primary-hover: #262624;
+  --brand-accent: #111111;
+  --font-display: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -24,11 +24,13 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
+    font-feature-settings: 'ss01' on, 'cv01' on;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 
   code, pre, .font-mono {
@@ -36,37 +38,48 @@
   }
 }
 
-/* Subtle enterprise grid pattern for dark SaaS hero/auth panels */
+/* 108.supply architectural drafting grid background */
 .bg-hris-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgba(10, 10, 10, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Subtle dark scrollbar */
+/* Structural column overlay for "Show me the grid" mode */
+.supply-grid-overlay {
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 59, 48, 0.09) 0,
+    rgba(255, 59, 48, 0.09) 1px,
+    transparent 1px,
+    transparent calc(100% / 12)
+  );
+  background-size: calc(100% / 12) 100%;
+}
+
+/* Clean minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080B12;
+  background: #f4f4f1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
-  border-radius: 9999px;
+  background: #c8c8c2;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #0a0a0a;
 }
 
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -75,7 +88,7 @@
 }
 
 .animate-fade-up {
-  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

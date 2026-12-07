@@ -12,22 +12,22 @@ const PermitModal = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-      <div className="bg-[#0F1420] border border-slate-800 w-full max-w-md rounded-2xl p-6 shadow-2xl shadow-black/70 space-y-5 animate-fade-up">
-        <div className="flex justify-between items-center border-b border-slate-800 pb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400">
+    <div className="fixed inset-0 bg-[#0A0A0A]/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+      <div className="bg-white border border-[#0A0A0A] w-full max-w-md p-6 space-y-5 animate-fade-up">
+        <div className="flex justify-between items-center border-b border-[#DCDCD6] pb-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 bg-[#0A0A0A] text-[#F4F4F1] flex items-center justify-center">
               <Stethoscope className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Form Sakit & Izin</h3>
-              <p className="text-[11px] text-slate-400">Pengajuan izin ketidakhadiran kerja</p>
+              <h3 className="text-base font-bold text-[#0A0A0A]">Form Sakit & Izin</h3>
+              <p className="text-[11px] font-mono text-[#787872]">Pengajuan izin ketidakhadiran kerja</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 border border-transparent hover:border-[#0A0A0A] text-[#52524E] hover:text-[#0A0A0A] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -35,13 +35,13 @@ const PermitModal = ({
 
         <form onSubmit={onSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+            <label className="block text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-[#0A0A0A] mb-1.5">
               Jenis Pengajuan
             </label>
             <select
               value={permitData.permitType}
               onChange={(e) => setPermitData({ ...permitData, permitType: e.target.value })}
-              className="w-full p-2.5 bg-[#0B0F19] border border-slate-800 rounded-xl text-xs text-slate-100 outline-none focus:border-blue-500"
+              className="w-full p-2.5 bg-[#FAFAF8] border border-[#DCDCD6] text-xs text-[#0A0A0A] outline-none focus:border-[#0A0A0A] focus:bg-white"
             >
               <option value="sakit">Sakit</option>
               <option value="izin">Izin Kepentingan Pribadi</option>
@@ -50,7 +50,7 @@ const PermitModal = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-[#0A0A0A] mb-1.5">
                 Tanggal Mulai
               </label>
               <input
@@ -59,11 +59,11 @@ const PermitModal = ({
                 value={permitData.startDate}
                 onClick={handleDatePickerClick}
                 onChange={(e) => setPermitData({ ...permitData, startDate: e.target.value })}
-                className="w-full p-2.5 bg-[#0B0F19] border border-slate-800 rounded-xl text-xs text-slate-100 outline-none focus:border-blue-500 cursor-pointer"
+                className="w-full p-2.5 bg-[#FAFAF8] border border-[#DCDCD6] text-xs text-[#0A0A0A] outline-none focus:border-[#0A0A0A] focus:bg-white cursor-pointer"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-[#0A0A0A] mb-1.5">
                 Tanggal Selesai
               </label>
               <input
@@ -72,13 +72,13 @@ const PermitModal = ({
                 value={permitData.endDate}
                 onClick={handleDatePickerClick}
                 onChange={(e) => setPermitData({ ...permitData, endDate: e.target.value })}
-                className="w-full p-2.5 bg-[#0B0F19] border border-slate-800 rounded-xl text-xs text-slate-100 outline-none focus:border-blue-500 cursor-pointer"
+                className="w-full p-2.5 bg-[#FAFAF8] border border-[#DCDCD6] text-xs text-[#0A0A0A] outline-none focus:border-[#0A0A0A] focus:bg-white cursor-pointer"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+            <label className="block text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-[#0A0A0A] mb-1.5">
               Alasan / Keterangan
             </label>
             <textarea
@@ -87,12 +87,12 @@ const PermitModal = ({
               value={permitData.reason}
               onChange={(e) => setPermitData({ ...permitData, reason: e.target.value })}
               placeholder="Tuliskan keluhan sakit atau alasan izin..."
-              className="w-full p-3 bg-[#0B0F19] border border-slate-800 rounded-xl text-xs text-slate-100 outline-none focus:border-blue-500 placeholder:text-slate-500 resize-none"
+              className="w-full p-3 bg-[#FAFAF8] border border-[#DCDCD6] text-xs text-[#0A0A0A] outline-none focus:border-[#0A0A0A] focus:bg-white placeholder:text-[#787872] resize-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+            <label className="block text-[11px] font-mono font-semibold uppercase tracking-[0.06em] text-[#0A0A0A] mb-1.5">
               Link Surat Dokter / Dokumen (Opsional)
             </label>
             <input
@@ -100,14 +100,14 @@ const PermitModal = ({
               value={permitData.attachmentUrl}
               onChange={(e) => setPermitData({ ...permitData, attachmentUrl: e.target.value })}
               placeholder="https://drive.google.com/..."
-              className="w-full p-2.5 bg-[#0B0F19] border border-slate-800 rounded-xl text-xs text-slate-100 outline-none focus:border-blue-500 placeholder:text-slate-500"
+              className="w-full p-2.5 bg-[#FAFAF8] border border-[#DCDCD6] text-xs text-[#0A0A0A] outline-none focus:border-[#0A0A0A] focus:bg-white placeholder:text-[#787872]"
             />
           </div>
 
           <button
             type="submit"
             disabled={loadingAction}
-            className="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-semibold transition-all cursor-pointer shadow-lg shadow-blue-600/20 disabled:opacity-60"
+            className="w-full py-3 bg-[#0A0A0A] hover:bg-[#262624] text-[#F4F4F1] text-xs font-mono uppercase tracking-[0.06em] font-semibold transition-colors cursor-pointer disabled:opacity-60"
           >
             {loadingAction ? 'Mengirim...' : 'Kirim Pengajuan Sakit/Izin'}
           </button>
